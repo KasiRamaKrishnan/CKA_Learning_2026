@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: web-smoke-check
+  namespace: learning-lab
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: check
+              image: busybox:1.36.1
+              command:
+                - sh
+                - -c
+                - |
+                  for pod in web-0 web-1 web-2; do
+                    echo "Checking ${pod}"
+                    wget -qO- "http://${pod}.web.learning-lab.svc.cluster.local"
+                  done

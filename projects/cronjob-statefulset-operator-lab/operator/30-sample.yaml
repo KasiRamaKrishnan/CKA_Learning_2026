@@ -1,0 +1,8 @@
+apiVersion: learning.example.com/v1
+kind: WorkloadSchedule
+metadata:
+  name: daily-greeting
+  namespace: learning-lab
+spec:
+  schedule: "0 9 * * *"
+  message: "Hello from the WorkloadSchedule Operator"

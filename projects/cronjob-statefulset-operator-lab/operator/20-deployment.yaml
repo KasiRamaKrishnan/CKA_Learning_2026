@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workload-schedule-operator
+  namespace: learning-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: workload-schedule-operator
+  template:
+    metadata:
+      labels:
+        app: workload-schedule-operator
+    spec:
+      serviceAccountName: workload-schedule-operator
+      containers:
+        - name: operator
+          image: learning-operator:0.1.0
+          imagePullPolicy: IfNotPresent
+          command:
+            - kopf
+            - run
+            - /app/operator.py
